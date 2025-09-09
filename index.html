@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Toxic Air Neutralizer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+      margin: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #00bcd4, #0097a7);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1200px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      letter-spacing: 1.5px;
+      user-select: none;
+      transition: transform 0.3s ease;
+    }
+    header:hover {
+      transform: scale(1.02);
+    }
+    .container {
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      padding: 40px;
+      width: 100%;
+      margin-top: 30px;
+      color: #222;
+    }
+    h2 {
+      color: #00bcd4;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      user-select: none;
+    }
+    .status {
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .online {
+      color: #388e3c;
+      font-weight: 700;
+    }
+    .offline {
+      color: #00838f;
+      font-weight: 700;
+    }
+    .alert {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px 24px;
+      border-radius: 14px;
+      margin-bottom: 30px;
+      user-select: none;
+      box-shadow: 0 0 15px #00bcd4;
+      color: #00bcd4;
+      border: 2px solid #00acc1;
+      transition: all 0.5s ease;
+    }
+    .alert-warning {
+      background-color: #ffCDD2;
+      color: #b71c1c;
+      border-color: #b71c1c;
+      box-shadow: 0 0 20px #b71c1c;
+      animation: pulseRed 1.5s linear infinite;
+    }
+    @keyframes pulseRed {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.7; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      user-select: none;
+    }
+    thead {
+      background: #80cbc4;
+    }
+    th, td {
+      padding: 16px 20px;
+      font-size: 1.1rem;
+      text-align: left;
+      color: #004d40;
+    }
+    th {
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #b2dfdb99;
+    }
+    .sensor-label {
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 16px;
+      display: inline-block;
+      color: #004d40;
+    }
+    .mq2 { background-color: #a5d6a7; }
+    .mq135 { background-color: #ffcc80; }
+    .temp { background-color: #ef9a9a; }
+    .hum { background-color: #ce93d8; }
+    .fan { background-color: #80cbc4; }
+    .mq2-threshold { background-color: #ffd54f; color: #4e4400; }
+    .mq135-threshold { background-color: #81d4fa; color: #014f86; }
+    .badge {
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      display: inline-block;
+      min-width: 70px;
+      user-select: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      color: #004d40 !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+    .on {
+      background-color: #00bcd4;
+      color: #004d40;
+      box-shadow: 0 4px 10px #00bcd4aa;
+    }
+    .off {
+      background-color: #c8e6c9;
+      color: #388e3c;
+      box-shadow: none;
+    }
+    section {
+      margin-bottom: 60px; /* Increased bottom margin for more space before footer */
+      background: #e0f2f1cc;
+      padding: 24px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      color: #004d40;
+      user-select: none;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    section ul {
+      padding-left: 20px;
+    }
+    section ul li {
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 20px 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #004d40;
+      user-select: none;
+      background: #b2dfdbcc;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 1000px;
+      width: 100%;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 16px;
+      }
+      th, td {
+        font-size: 1rem;
+        padding: 10px 12px;
+      }
+      header {
+        font-size: 1.8rem;
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Toxic Air Neutralizer</header>
+  <div class="container">
+    <h2>📊 Real-Time Monitoring Dashboard</h2>
+    <div id="deviceStatus" class="status offline">Device Status: OFFLINE</div>
+    <div id="alertBar" class="alert alert-warning">⚠ Unable to fetch data</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Sensor</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sensor-label mq2">MQ-2 Smoke</span></td>
+          <td id="mq2Value">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label mq135">MQ-135 Gas</span></td>
+          <td id="mq135Value">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label fan">Fan State</span></td>
+          <td id="fanOn">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label temp">Temperature</span></td>
+          <td id="temperature">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label hum">Humidity</span></td>
+          <td id="humidity">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label mq2-threshold">MQ-2 Threshold</span></td>
+          <td id="mq2Threshold">–</td>
+        </tr>
+        <tr>
+          <td><span class="sensor-label mq135-threshold">MQ-135 Threshold</span></td>
+          <td id="mq135Threshold">–</td>
+        </tr>
+      </tbody>
+    </table>
+    <section>
+      <h2>Introduction</h2>
+      <p>The Toxic Air Neutralizer is an air quality monitoring and control device designed for chemical laboratories. It detects harmful gases and activates an exhaust fan to maintain safe air conditions.</p>
+    </section>
+    <section>
+      <h2>Working Principle</h2>
+      <p>Gas sensors MQ-2 and MQ-135 continuously monitor the air. When gas levels exceed safe thresholds, an exhaust fan activates to remove toxic air from the lab environment, ensuring user safety.</p>
+    </section>
+    <section>
+      <h2>Applications</h2>
+      <ul>
+        <li>Ensures safety in chemical laboratories by removing toxic gases.</li>
+        <li>Useful in industrial, educational, and research environments.</li>
+        <li>Maintains healthy air quality for workers and researchers.</li>
+      </ul>
+    </section>
+  </div>
+  <footer>
+    &copy; 2025 Toxic Air Neutralizer Project | Designed by Allen Daniel, Ayan Naushad &amp; Selwin Dias | Guided by Boniface Singh
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA_Ro_6QwH2q-jftRKiOfJMkJQuCnfL8T8",
+      authDomain: "toxic-air-neutralizer.firebaseapp.com",
+      databaseURL: "https://toxic-air-neutralizer-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "toxic-air-neutralizer",
+      storageBucket: "toxic-air-neutralizer.firebasestorage.app",
+      messagingSenderId: "86569727321",
+      appId: "1:86569727321:web:79f7df48191074abc90848"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const sensorDataRef = ref(db, 'sensorData');
+
+    const deviceTimeoutMs = 3000; // 3 seconds
+    let offlineTimer = null;
+
+    function setStatus(statusEl, online) {
+      statusEl.textContent = `Device Status: ${online ? 'ONLINE' : 'OFFLINE'}`;
+      statusEl.className = 'status ' + (online ? 'online' : 'offline');
+    }
+
+    function setAlert(alertEl, type, message) {
+      alertEl.textContent = message;
+      alertEl.className = 'alert' + (type === 'warning' ? ' alert-warning' : '');
+    }
+
+    function clearValues() {
+      setValue('mq2Value', '');
+      setValue('mq135Value', '');
+      setValue('fanOn', '');
+      setValue('temperature', '');
+      setValue('humidity', '');
+      setValue('mq2Threshold', '');
+      setValue('mq135Threshold', '');
+    }
+
+    function setValue(id, value, unit = '') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = (value ?? '–') + (unit && value !== '–' ? unit : '');
+      el.className = '';
+    }
+
+    function setOffline() {
+      setStatus(document.getElementById('deviceStatus'), false);
+      setAlert(document.getElementById('alertBar'), 'warning', '⚠ Device Offline: No recent data');
+      clearValues();
+    }
+
+    onValue(sensorDataRef, (snapshot) => {
+      if (snapshot.exists()) {
+        if (offlineTimer) clearTimeout(offlineTimer);
+        offlineTimer = setTimeout(() => {
+          setOffline();
+        }, deviceTimeoutMs);
+
+        const data = snapshot.val();
+        setStatus(document.getElementById('deviceStatus'), !!data.deviceOnline);
+
+        if (data.gasHigh) {
+          setAlert(document.getElementById('alertBar'), 'warning', '⚠ Smoke/Gas Detected!');
+        } else {
+          setAlert(document.getElementById('alertBar'), '', '✓ Air Quality Normal');
+        }
+
+        setValue('mq2Value', data.mq2Value);
+        setValue('mq135Value', data.mq135Value);
+        setValue('fanOn', data.fanOn ? 'ON' : 'OFF');
+        setValue('temperature', typeof data.temperature === 'number' ? data.temperature.toFixed(1) : '', '°C');
+        setValue('humidity', typeof data.humidity === 'number' ? data.humidity.toFixed(0) : '', '%');
+        setValue('mq2Threshold', data.mq2Threshold ?? '');
+        setValue('mq135Threshold', data.mq135Threshold ?? '');
+      } else {
+        setOffline();
+      }
+    }, (error) => {
+      setOffline();
+    });
+  </script>
+
+</body>
+</html>
